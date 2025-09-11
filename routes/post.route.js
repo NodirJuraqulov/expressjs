@@ -1,5 +1,5 @@
 const express = require('express')
-const postModel = require('../models/post.model')
+// const postModel = require('../models/post.model')
 const postController = require('../controllers/post.controller')
 
 const router = express.Router()

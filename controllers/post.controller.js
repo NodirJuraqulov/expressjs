@@ -1,4 +1,4 @@
-const postModel = require("../models/post.model")
+// const postModel = require("../models/post.model")
 const postService = require("../server/post.service")
 
 class PostController {
@@ -12,9 +12,9 @@ class PostController {
     }
 
     async create(req, res) {
-        try {
+        try {            
             // const { title, body } = req.body
-            const post = await postService.create(req.body)
+            const post = await postService.create(req.body, req.files.picture)
             res.status(201).json(post)
         } catch (error) {
             res.status(500).json(error)
