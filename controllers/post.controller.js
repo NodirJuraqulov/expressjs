@@ -1,5 +1,5 @@
 // const postModel = require("../models/post.model")
-const postService = require("../server/post.service")
+const postService = require("../services/post.service")
 
 class PostController {
     async getAll(req, res) {

@@ -6,7 +6,6 @@ const express = require('express')
 const mongoose = require('mongoose')
 const fileUpload = require('express-fileupload')
 
-const postRoute = require('./routes/post.route')
 const requestTime = require("./middlewares/request-time")
 
 const app = express()
@@ -17,7 +16,11 @@ app.use(express.static('static'))
 app.use(fileUpload({}))
 
 // Routes: 
+const postRoute = require('./routes/post.route')
+const authRoute = require('./routes/auth.route')
+
 app.use('/api/post', postRoute)
+app.use('/api/auth', authRoute)
 
 
 // app.get("/", async (req, res) => {
