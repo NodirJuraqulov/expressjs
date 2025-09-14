@@ -1,3 +1,5 @@
+// Userga qaysi ma'lumotlarni ko'rsatish;
+
 module.exports = class UserDto {
     email
     id
