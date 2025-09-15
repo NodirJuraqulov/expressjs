@@ -9,9 +9,11 @@ const fileUpload = require('express-fileupload')
 const requestTime = require("./middlewares/request-time")
 
 const cookieParser = require('cookie-parser')
+const cors = require('cors')
 
 const app = express()
 
+app.use(cors())
 app.use(requestTime)
 app.use(express.json())
 app.use(cookieParser({}))
@@ -25,6 +27,9 @@ const authRoute = require('./routes/auth.route')
 app.use('/api/post', postRoute)
 app.use('/api/auth', authRoute)
 
+const errorMiddleware = require("./middlewares/error.middleware")
+
+app.use(errorMiddleware)
 
 // app.get("/", async (req, res) => {
 //     try {
