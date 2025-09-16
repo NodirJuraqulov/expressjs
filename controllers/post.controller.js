@@ -4,8 +4,6 @@ const postService = require("../services/post.service")
 class PostController {
     async getAll(req, res, next) {
         try {
-            console.log(req.requestTime);
-            
             const allPosts = await postService.getAll()
             res.status(200).json(allPosts)
         } catch (error) {
@@ -16,7 +14,7 @@ class PostController {
     async create(req, res, next) {
         try {            
             // const { title, body } = req.body
-            const post = await postService.create(req.body, req.files.picture)
+            const post = await postService.create(req.body, req.files.picture, req.user.id)
             res.status(201).json(post)
         } catch (error) {
             next(error)

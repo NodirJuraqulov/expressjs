@@ -2,13 +2,15 @@ const express = require('express')
 // const postModel = require('../models/post.model')
 const postController = require('../controllers/post.controller')
 const logger = require('../middlewares/logger')
+const authMiddleware = require('../middlewares/auth.middleware')
+const authorMiddleware = require('../middlewares/author.middleware')
 
 const router = express.Router()
 
 router.get("/get", postController.getAll)
-router.post("/create", logger, postController.create)
-router.delete("/delete/:id", postController.delete)
-router.put("/edit/:id", postController.edit)
+router.post("/create", logger, authMiddleware, postController.create)
+router.delete("/delete/:id", authMiddleware, authorMiddleware, postController.delete)
+router.put("/edit/:id", authMiddleware, authorMiddleware, postController.edit)
 router.get("/get-one/:id", postController.getOne)
 
 module.exports = router

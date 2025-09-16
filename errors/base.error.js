@@ -9,7 +9,7 @@ module.exports = class BaseError extends Error {
     }
 
     static UnauthorizedError() {
-        return new BaseError(401, "User is not authorized")
+        return new BaseError(401, "User is not authorized!")
     }
 
     static BadRequest(message, errors = []) {

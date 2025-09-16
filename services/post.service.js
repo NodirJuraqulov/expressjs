@@ -3,13 +3,13 @@ const fileService = require("./file.service")
 
 class PostService {
     async getAll() {
-        const allPosts = await postModel.find()
+        const allPosts = await postModel.find().populate('author')
         return allPosts
     }
 
-    async create(post, picture) {
+    async create(post, picture, author) {
         const fileName = fileService.save(picture)
-        const newPost = await postModel.create({ ...post, picture: fileName })
+        const newPost = await postModel.create({ ...post, picture: fileName, author })
         return newPost
     }
 
